@@ -188,12 +188,14 @@ if (token !== null) {
     const closeButton = document.querySelector(".modal-close");
     closeButton.addEventListener("click", function () {
         modal.classList.add("hidden");
+        resetForm();
     });
 
     // Close the modal on click outside the window (on the grey background)
     modal.addEventListener("click", function (event) {
         if (event.target === modal) {
             modal.classList.add("hidden");
+            resetForm();
         }
     });
 
@@ -215,6 +217,7 @@ if (token !== null) {
         galleryView.classList.remove("hidden");
         formView.classList.add("hidden");
         backButton.classList.add("hidden");
+        resetForm();
     });
 
     // Fill the category list of the form with the categories of the API
@@ -264,6 +267,13 @@ if (token !== null) {
 
     // Check again at each change in the form
     addWorkForm.addEventListener("input", updateValidateButton);
+
+    // Empty the form, hide the preview, and grey the "Valider" button again
+    function resetForm() {
+        addWorkForm.reset();
+        photoPreview.classList.add("hidden");
+        updateValidateButton();
+    }
 
     // On submit: check the photo, then send the new work to the API
     addWorkForm.addEventListener("submit", async function (event) {
@@ -315,9 +325,7 @@ if (token !== null) {
             displayModalWorks(works);
 
             // Empty the form, hide the preview, and grey the button again
-            addWorkForm.reset();
-            photoPreview.classList.add("hidden");
-            updateValidateButton();
+            resetForm();
 
             // Go back to the gallery view, and close the modal
             galleryView.classList.remove("hidden");

@@ -1,4 +1,6 @@
 {
     "liveServer.settings.ignoreFiles": ["Backend/**"],
-    "liveServer.settings.port": 5501
+    "liveServer.settings.port": 5501,
+    "liveServer.settings.root": "/FrontEnd",
+    "liveServer.settings.file": "404.html"
 }
